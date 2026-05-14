@@ -35,7 +35,7 @@ export const SENSITIVITY_MAX     = 5;
 export const SENSITIVITY_DEFAULT = 2;
 
 // ─── RMS → dB ────────────────────────────────
-function getRmsDb(data: Uint8Array): number {
+function getRmsDb(data: Uint8Array<ArrayBuffer>): number {
   let sum = 0;
   for (let i = 0; i < data.length; i++) {
     const n = (data[i] - 128) / 128;
@@ -86,7 +86,7 @@ export function useAudioMonitor(
   const audioCtxRef  = useRef<AudioContext | null>(null);
   const analyserRef  = useRef<AnalyserNode | null>(null);
   const gainRef      = useRef<GainNode | null>(null);
-  const dataRef      = useRef<Uint8Array | null>(null);
+  const dataRef      = useRef<Uint8Array<ArrayBuffer> | null>(null);
   // Chỉ lưu stream nếu tự getUserMedia (để stop khi done)
   const ownStreamRef = useRef<MediaStream | null>(null);
 
@@ -218,7 +218,7 @@ export function useAudioMonitor(
       analyser.fftSize = FFT_SIZE;
       analyser.smoothingTimeConstant = 0;
       analyserRef.current = analyser;
-      dataRef.current     = new Uint8Array(analyser.fftSize);
+      dataRef.current     = new Uint8Array(analyser.fftSize) as Uint8Array<ArrayBuffer>;
 
       // Chain: Mic → Gain → Compressor → Analyser (không nối destination)
       const src = ctx.createMediaStreamSource(stream);

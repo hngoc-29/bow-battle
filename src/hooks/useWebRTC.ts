@@ -72,7 +72,8 @@ export function useWebRTC(
     if (typeof window === "undefined") return;
     const audio = document.createElement("audio");
     audio.autoplay   = true;
-    audio.playsInline = true; // iOS cần thuộc tính này
+    // playsInline cần cho iOS nhưng không có trong TS types — dùng setAttribute
+    audio.setAttribute("playsinline", "");
     audio.style.cssText = "position:absolute;width:0;height:0;opacity:0;pointer-events:none";
     document.body.appendChild(audio);
     remoteAudRef.current = audio;
