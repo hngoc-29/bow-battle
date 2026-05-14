@@ -1,0 +1,57 @@
+# ─── Node.js ───────────────────────────────
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Next.js Build Output ──────────────────
+.next
+out
+
+# ─── Compiled Server ───────────────────────
+dist
+
+# ─── Environment Files (không đưa vào image) ──
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.env
+
+# ─── Dev / CI Tools ────────────────────────
+.github
+.husky
+.eslintcache
+.prettierrc
+jest.config.*
+cypress/
+
+# ─── IDE & OS Files ────────────────────────
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ─── Git ───────────────────────────────────
+.git
+.gitignore
+
+# ─── Documentation ─────────────────────────
+README.md
+CHANGELOG.md
+docs/
+
+# ─── Test Files ────────────────────────────
+**/__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+coverage/
+
+# ─── Logs ──────────────────────────────────
+logs/
+*.log

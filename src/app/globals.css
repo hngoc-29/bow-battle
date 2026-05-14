@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════════
+   BOW-WOW BATTLE — Global Styles (Mobile-First)
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─── */
+:root {
+  --game-bg: #0F0520;
+  --accent:  #FF6B9D;
+  --yellow:  #FFD93D;
+  /* Safe area cho notch/home indicator trên iOS */
+  --sat: env(safe-area-inset-top,    0px);
+  --sar: env(safe-area-inset-right,  0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left,   0px);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Tắt bounce scroll trên iOS để tránh giật khi dùng mic */
+  overscroll-behavior: none;
+  /* Tắt text size adjust khi xoay màn hình */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0; padding: 0;
+  width: 100%; min-height: 100dvh; /* dvh = dynamic viewport height */
+  overflow-x: hidden;
+  /* Tắt scroll bounce trên iOS */
+  overscroll-behavior-y: none;
+  background: linear-gradient(150deg, #0F0520 0%, #1A0A35 50%, #0D1A3A 100%);
+  background-attachment: fixed;
+  font-family: 'Nunito', sans-serif;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  /* Safe area padding cho notch */
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+}
+
+/* ─── Background decoration ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,107,157,.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139,157,195,.07) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── Font Helpers ─── */
+.font-meme { font-family: 'Fredoka One', cursive; letter-spacing: .02em; }
+.font-body  { font-family: 'Nunito', sans-serif; }
+
+/* ─── No-select (game elements) ─── */
+.no-select {
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* tắt double-tap zoom */
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,.05); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(255,107,157,.5);  border-radius: 2px; }
+
+/* ─── Input autofill ─── */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+  -webkit-box-shadow: 0 0 0 1000px rgba(255,107,157,.1) inset;
+}
+
+/* ─── Glass card ─── */
+.glass {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 1.25rem;
+}
+
+/* ─── Glow utilities ─── */
+.glow-pink   { box-shadow: 0 0 20px rgba(255,107,157,.5); }
+.glow-orange { box-shadow: 0 0 20px rgba(232,135,58,.5);  }
+.glow-blue   { box-shadow: 0 0 20px rgba(139,157,195,.5); }
+
+/* ─── Mic permission banner (mobile-friendly) ─── */
+.mic-banner {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  padding: 1rem 1rem calc(1rem + var(--sab));
+  background: rgba(15,5,32,.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,.1);
+  z-index: 50;
+}
+
+/* ─── Progress bar track ─── */
+.progress-track {
+  position: relative;
+  width: 100%; height: 52px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(0,0,0,.45);
+  border: 2px solid rgba(255,255,255,.15);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.4), 0 0 30px rgba(0,0,0,.3);
+}
+
+/* ─── Volume meter bars ─── */
+.vol-bar {
+  display: inline-block;
+  border-radius: 3px;
+  transition: height .08s ease, background-color .1s ease;
+}
+
+/* ─── Mobile responsive helpers ─── */
+@media (max-width: 390px) {
+  .text-shrink { font-size: .75rem; }
+}
+
+/* ─── Landscape mode warning (optional) ─── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landscape-warning { display: flex; }
+}
+.landscape-warning { display: none; }
+
+/* ─── Selection ─── */
+::selection { background: rgba(255,107,157,.35); color: white; }

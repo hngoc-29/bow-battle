@@ -1,0 +1,62 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║  docker-compose.yml - Bow-wow Battle                     ║
+# ║  Chạy: docker-compose up --build                         ║
+# ╚══════════════════════════════════════════════════════════╝
+
+version: "3.9"
+
+services:
+  bow-wow-battle:
+    # Build từ Dockerfile trong thư mục hiện tại
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Args để pass vào build stage
+      args:
+        - NODE_ENV=production
+
+    # Tên container
+    container_name: bow-wow-battle-app
+
+    # Biến môi trường runtime
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      # Thêm URL server nếu cần (cho client-side socket kết nối)
+      # - NEXT_PUBLIC_SERVER_URL=https://yourdomain.com
+
+    # Ánh xạ cổng: host:container
+    ports:
+      - "3000:3000"
+
+    # Khởi động lại tự động khi bị crash
+    restart: unless-stopped
+
+    # Giới hạn tài nguyên
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ─── Chạy development (không dùng Docker, dùng npm run dev) ───
+# Để dev: npm install && npm run dev
