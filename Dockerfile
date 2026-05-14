@@ -69,8 +69,9 @@ RUN adduser --system --uid 1001 nextjs
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Copy thư mục public (assets tĩnh)
-COPY --from=builder /app/public ./public
+# Copy thư mục public — tạo trước nếu không có assets tĩnh
+RUN mkdir -p ./public
+COPY --from=builder /app/public/. ./public/
 
 # Copy compiled custom server (dist/server.js)
 COPY --from=builder /app/dist ./dist
